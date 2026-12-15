@@ -2564,10 +2564,40 @@ footer{background:#02030a}
     var q=['Car showroom','Hospital / clinic','Jewellery business','Restaurant','Real estate','School / coaching','Shop / product','Startup'];
     return [0,2,3,1,5,6].map(function(i){return [L().biz[i],q[i]];});
   }
+  /* Goal buttons and the header Language button, in the chosen language
+     too — only the hidden query each button sends stays in English */
+  var GOAL_LABELS={
+    en:['Instagram reel','CGI + VFX ad','Brand film','Social media setup','24x7 AI agent'],
+    hi:['Instagram रील','CGI + VFX विज्ञापन','ब्रांड फ़िल्म','सोशल मीडिया सेटअप','24x7 AI एजेंट'],
+    as:['Instagram ৰিল','CGI + VFX বিজ্ঞাপন','ব্ৰেণ্ড ফিল্ম','ছ’চিয়েল মিডিয়া ছেটআপ','24x7 AI এজেণ্ট'],
+    bn:['Instagram রিল','CGI + VFX বিজ্ঞাপন','ব্র্যান্ড ফিল্ম','সোশ্যাল মিডিয়া সেটআপ','24x7 AI এজেন্ট'],
+    brx:['Instagram रील','CGI + VFX विज्ञापन','ब्रान्ड फिल्म','सोशल मिडिया सेटअप','24x7 AI एजेन्ट'],
+    doi:['Instagram रील','CGI + VFX इश्तेहार','ब्रांड फिल्म','सोशल मीडिया सेटअप','24x7 AI एजेंट'],
+    gu:['Instagram રીલ','CGI + VFX જાહેરાત','બ્રાન્ડ ફિલ્મ','સોશિયલ મીડિયા સેટઅપ','24x7 AI એજન્ટ'],
+    kn:['Instagram ರೀಲ್','CGI + VFX ಜಾಹೀರಾತು','ಬ್ರಾಂಡ್ ಫಿಲ್ಮ್','ಸೋಶಿಯಲ್ ಮೀಡಿಯಾ ಸೆಟಪ್','24x7 AI ಏಜೆಂಟ್'],
+    ks:['Instagram ریل','CGI + VFX اشتہار','برانڈ فلم','سوشل میڈیا سیٹ اپ','24x7 AI ایجنٹ'],
+    kok:['Instagram रील','CGI + VFX जायरात','ब्रँड फिल्म','सोशल मिडिया सेटअप','24x7 AI एजेंट'],
+    mai:['Instagram रील','CGI + VFX विज्ञापन','ब्रांड फिल्म','सोशल मीडिया सेटअप','24x7 AI एजेंट'],
+    ml:['Instagram റീൽ','CGI + VFX പരസ്യം','ബ്രാൻഡ് ഫിലിം','സോഷ്യൽ മീഡിയ സെറ്റപ്പ്','24x7 AI ഏജന്റ്'],
+    mni:['Instagram Reel','CGI + VFX Advertisement','Brand Film','Social Media Setup','24x7 AI Agent'],
+    mr:['Instagram रील','CGI + VFX जाहिरात','ब्रँड फिल्म','सोशल मीडिया सेटअप','24x7 AI एजंट'],
+    ne:['Instagram रील','CGI + VFX विज्ञापन','ब्रान्ड फिल्म','सामाजिक सञ्जाल सेटअप','24x7 AI एजेन्ट'],
+    or:['Instagram ରିଲ','CGI + VFX ବିଜ୍ଞାପନ','ବ୍ରାଣ୍ଡ ଫିଲ୍ମ','ସୋସିଆଲ ମିଡିଆ ସେଟଅପ୍','24x7 AI ଏଜେଣ୍ଟ'],
+    pa:['Instagram ਰੀਲ','CGI + VFX ਇਸ਼ਤਿਹਾਰ','ਬ੍ਰਾਂਡ ਫਿਲਮ','ਸੋਸ਼ਲ ਮੀਡੀਆ ਸੈਟਅਪ','24x7 AI ਏਜੰਟ'],
+    sa:['Instagram रील','CGI + VFX विज्ञापनम्','ब्राण्डचलचित्रम्','सामाजिकमाध्यमव्यवस्था','24x7 AI प्रतिनिधिः'],
+    sat:['Instagram Reel','CGI + VFX Advertisement','Brand Film','Social Media Setup','24x7 AI Agent'],
+    sd:['Instagram रील','CGI + VFX इश्तहार','ब्रांड फिल्म','सोशल मीडिया सेटअप','24x7 AI एजेंट'],
+    ta:['Instagram ரீல்','CGI + VFX விளம்பரம்','பிராண்ட் படம்','சோஷியல் மீடியா அமைப்பு','24x7 AI ஏஜெண்ட்'],
+    te:['Instagram రీల్','CGI + VFX ప్రకటన','బ్రాండ్ ఫిల్మ్','సోషల్ మీడియా సెటప్','24x7 AI ఏజెంట్'],
+    ur:['Instagram ریل','CGI + VFX اشتہار','برانڈ فلم','سوشل میڈیا سیٹ اپ','24x7 AI ایجنٹ']
+  };
+  var LANG_BTN_LABELS={en:'Language',hi:'भाषा',as:'ভাষা',bn:'ভাষা',brx:'राव',doi:'भाषा',
+    gu:'ભાષા',kn:'ಭಾಷೆ',ks:'زبان',kok:'भास',mai:'भाषा',ml:'ഭാഷ',mni:'ꯂꯣꯟ',mr:'भाषा',
+    ne:'भाषा',or:'ଭାଷା',pa:'ਭਾਸ਼ਾ',sa:'भाषा',sat:'ᱯᱟᱹᱨᱥᱤ',sd:'भाषा',ta:'மொழி',te:'భాష',ur:'زبان'};
   function quickGoal(){
-    return [['Instagram reel','I need an Instagram reel'],['CGI + VFX ad','I need a CGI VFX advertisement'],
-      ['Brand film','I need a brand film'],['Social media setup','I need social media setup'],
-      ['24x7 AI agent','I need a 24x7 AI agent']];
+    var q=['I need an Instagram reel','I need a CGI VFX advertisement','I need a brand film',
+      'I need social media setup','I need a 24x7 AI agent'];
+    return (GOAL_LABELS[chatState.lang]||GOAL_LABELS.en).map(function(label,i){return [label,q[i]];});
   }
   function quickNext(){
     var q=['How do I start a project?','How long will it take?','What are the payment terms?','Show me your work'];
@@ -2678,6 +2708,55 @@ footer{background:#02030a}
     if(/[ऀ-ॿ]/.test(raw))return 'hi';
     return '';
   }
+  /* Languages that share a script: typing in that script must not drag
+     a visitor who chose Marathi (or Assamese, or Kashmiri) elsewhere */
+  var SCRIPT_GROUPS={hi:['hi','brx','doi','kok','mai','mr','ne','sa','sd'],
+    bn:['bn','as'],ur:['ur','ks']};
+  /* How visitors actually name a language — in English, in Roman, with
+     the usual misspellings, and in its own script */
+  var LANG_ALIASES={
+    en:['english','englis','angrezi','angreji'],
+    hi:['hindi','hindhi','hinglish','हिन्दी','हिंदी'],
+    as:['assamese','asomiya','axomiya'],
+    bn:['bengali','bangla','bengla'],
+    brx:['bodo','boro'],
+    doi:['dogri'],
+    gu:['gujarati','gujrati','gujerati'],
+    kn:['kannada','kanada'],
+    ks:['kashmiri','kashmeri'],
+    kok:['konkani','konkni'],
+    mai:['maithili','maithli'],
+    ml:['malayalam','malyalam'],
+    mni:['manipuri','meitei','meetei'],
+    mr:['marathi','marati'],
+    ne:['nepali'],
+    or:['odia','oriya','odiya'],
+    pa:['punjabi','panjabi','punjbi'],
+    sa:['sanskrit','samskrit'],
+    sat:['santali','santhali'],
+    sd:['sindhi','sindhhi'],
+    ta:['tamil','tamizh'],
+    te:['telugu','telgu'],
+    ur:['urdu']
+  };
+  /* A language named anywhere in the message, not only on its own:
+     "Hindi", "Hindi me baat karo", "I want Tamil", "हिंदी में बताओ" */
+  function namedLanguage(raw){
+    var lower=raw.toLowerCase(),best=null,bestAt=Infinity;
+    LANGUAGES.forEach(function(x){
+      var names=(LANG_ALIASES[x.code]||[]).concat([x.name.toLowerCase(),x.native]);
+      names.forEach(function(n){
+        if(!n)return;
+        var at=-1;
+        if(/^[a-z ]+$/.test(n)){
+          var mm=new RegExp('(^|[^a-z])'+n+'($|[^a-z])').exec(lower);
+          if(mm)at=mm.index+mm[1].length;
+        }else at=raw.indexOf(n);
+        if(at>=0&&at<bestAt){best=x;bestAt=at;}
+      });
+    });
+    return best;
+  }
 
   function conversationReply(text){
     var raw=String(text||'').trim();
@@ -2685,21 +2764,42 @@ footer{background:#02030a}
     function m(re){return re.test(t);}
     function any(words){return (words||[]).some(function(w){return w&&t.indexOf(w.toLowerCase())>=0;});}
 
-    /* Hello — in any of the usual forms — opens the language options */
-    if(/^\s*(hi+|hello+|hey|hlo|namaste|namaskar|ram ram|good morning|good evening|good afternoon|hello sir|hello madam|hello ji|नमस्ते|नमस्कार|प्रणाम|नमस्कारः|নমস্কাৰ|নমস্কার|નમસ્તે|ਨਮਸਤੇ|ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ|ନମସ୍କାର|வணக்கம்|నమస్కారం|ನಮಸ್ಕಾರ|നമസ്കാരം|السلام علیکم|سلام|ꯈꯨꯔꯨꯝꯖꯔꯤ|ᱡᱚᱦᱟᱨ|johar|khurumjari|vanakkam|namaskaram)[!.। ]*$/i.test(raw))
-      return languagePicker();
-    if((m(/language|bhasha|bhaasha/)||any(['भाषा','ভাষা','ભાષા','ਭਾਸ਼ਾ','ଭାଷା','மொழி','భాష','ಭಾಷೆ','ഭാഷ','زبان','ꯂꯣꯟ','ᱯᱟᱹᱨᱥᱤ']))&&!m(/version|add-?on|दूसरी|additional/))
-      return languagePicker();
-    /* A language named on its own is chosen straight away */
-    var named=LANGUAGES.filter(function(x){
-      return raw.toLowerCase().replace(/[!.। ]+$/,'')===x.name.toLowerCase()||raw.replace(/[!.। ]+$/,'')===x.native;
-    })[0];
-    if(named){applyLanguage(named.code);return result(fill(L().greet),quickTopics());}
+    /* A real question in the same message ("Hello, reel price?",
+       "Hindi me reel ki keemat") is answered, not swallowed by the
+       picker or by the language switch */
+    var versionQuery=m(/version|add-?on|additional|दूसरी भाषा|दूसरा वर्शन/);
+    var hasIntent=(m(/price|pricing|cost|rate|reel|video|film|advert|\bad\b|package|showroom|business|shop|school|hospital|restaurant|jewell|agent|social|contact|phone|whatsapp|payment|budget|book|sample|service|discount|address|team|audiobook|influencer|presenter|cgi|vfx|version|keemat|kimat|daam|paisa|₹|\d/)
+      ||any(WORDS.price)||any(WORDS.reel)||any(WORDS.video)||any(WORDS.film)||any(WORDS.ad)
+      ||any(WORDS.agent)||any(WORDS.social)||any(WORDS.audio)||any(WORDS.contact)
+      ||any(WORDS.payment)||any(WORDS.services)||any(WORDS.sample)||any(WORDS.budget)
+      ||any(WORDS.discount)||any(WORDS.address));
 
-    if(!chatState.langChosen){
+    /* A language named in the message is chosen straight away —
+       "Hindi", "Hindi me baat karo", "change language to Tamil",
+       "हिंदी में बात करो" — and a question sent with it is then
+       answered in that language */
+    var named=versionQuery?null:namedLanguage(raw);
+    if(named){
+      applyLanguage(named.code);
+      chatState.stage='';
+      if(!hasIntent)return result(fill(L().greet),quickTopics());
+    }else{
+      /* Hello — alone, or with a name or a few polite words after it
+         ("Hello", "Hello Clixova", "Hey there", "Namaste ji") — opens
+         the 23 language options, every time */
+      if(!hasIntent&&/^\s*(hi+|hello+|hey+|hlo+|hola|namaste|namaskar|namaskaram|pranam|ram ram|jai shri ram|good (morning|evening|afternoon|day)|नमस्ते|नमस्कार|प्रणाम|नमस्कारः|নমস্কাৰ|নমস্কার|નમસ્તે|ਨਮਸਤੇ|ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ|ନମସ୍କାର|வணக்கம்|నమస్కారం|ನಮಸ್ಕಾರ|നമസ്കാരം|السلام علیکم|سلام|ꯈꯨꯔꯨꯝꯖꯔꯤ|ᱡᱚᱦᱟᱨ|johar|khurumjari|vanakkam|sat sri akal)(?=$|[\s!.,।?👋🙏])/i.test(raw))
+        return languagePicker();
+      if(!versionQuery&&(m(/language|langage|laungage|langauge|languge|bhasha|bhaasha|bhasa|bhāṣā/)||any(['भाषा','ভাষা','ભાષા','ਭਾਸ਼ਾ','ଭାଷା','மொழி','భాష','ಭಾಷೆ','ഭാഷ','زبان','ꯂꯣꯟ','ᱯᱟᱹᱨᱥᱤ'])))
+        return languagePicker();
+
+      /* Typing in another script, or in Roman Hindi while the chat is
+         in English, switches the chat to that language — even after
+         English was picked first */
       var script=detectScript(raw);
-      if(script)applyLanguage(script);
-      else if(m(/\b(mujhe|mera|meri|mere|chahiye|kitna|kitne|kitni|kaise|kya|batao|bataiye|banana|banwana|karna|karwana|dijiye|liye|aapka|nahi|nahin|haan|theek|lagega|hoga|milega|bhej|kahan|kab|konsa|kaunsa|wala|wali|dikhao|samjhao|poochna|puchna)\b/))applyLanguage('hi');
+      if(script){
+        if((SCRIPT_GROUPS[script]||[script]).indexOf(chatState.lang)<0)applyLanguage(script);
+      }else if(chatState.lang==='en'&&m(/\b(mujhe|mera|meri|mere|hamara|hamari|humein|apna|apni|aap|aapka|aapki|chahiye|chahiyein|chahta|chahti|chahte|kitna|kitne|kitni|kaise|kaisa|kya|kyun|kyu|batao|bataiye|bata|banana|banwana|banega|banegi|karna|karwana|karo|kijiye|dijiye|dijiyega|liye|nahi|nahin|haan|theek|achha|acha|bahut|bohot|abhi|phir|bhi|toh|lagega|lagegi|hoga|hogi|milega|milegi|bhej|bhejo|kahan|kab|konsa|kaunsa|kaun|wala|wali|wale|dikhao|samjhao|samajh|poochna|puchna|pooch|bolna|bolo|likho|sunao|baat|raha|rahi|rahe|hain|tha|thi|dukan|dukaan|gaadi|gadi|kaam|paisa|paise|rupay|rupaye|rupya)\b/))
+        applyLanguage('hi');
     }
 
     var nameMatch=raw.match(/(?:mera naam|my name is|मेरा नाम|माझं नाव|আমার নাম|ਮੇਰਾ ਨਾਂ|என் பெயர்|నా పేరు)\s+([A-Za-z][A-Za-z .]{1,30}?)(?:\s+hai|\s+hoon|\.|,|$)/i);
@@ -2856,7 +2956,8 @@ footer{background:#02030a}
       msgs=document.getElementById('chatMsgs'),input=document.getElementById('chatInput'),
       quickEl=document.getElementById('chatQuick'),waEl=document.getElementById('chatWaLink'),
       subEl=document.getElementById('chatSub'),sendEl=document.getElementById('chatSend'),
-      waLabelEl=document.getElementById('chatWaLabel');
+      waLabelEl=document.getElementById('chatWaLabel'),
+      langBtnEl=document.getElementById('chatLangBtn');
   function applyLanguage(code){
     if(!I18N[code])code='en';
     chatState.lang=code;chatState.langChosen=true;
@@ -2868,6 +2969,7 @@ footer{background:#02030a}
     if(input){input.placeholder=L().ph;input.setAttribute('aria-label',L().ph);input.dir=isRTL()?'rtl':'ltr';}
     if(sendEl)sendEl.textContent=L().send;
     if(waLabelEl)waLabelEl.textContent=L().waBtn;
+    if(langBtnEl)langBtnEl.textContent=LANG_BTN_LABELS[code]||'Language';
     if(waEl)waEl.href=waLink(waMessage());
   }
   function setOpen(open){
@@ -2912,7 +3014,7 @@ footer{background:#02030a}
       var answer=conversationReply(q);
       typing.remove();
       showAnswer(answer);
-    },420);
+    },160);
   }
   function chooseLanguage(code){
     var lang=LANGUAGES.filter(function(x){return x.code===code;})[0];
