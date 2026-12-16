@@ -3187,12 +3187,35 @@ footer{background:#02030a}
 (function(){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var sel='main h2, main h3, main .lede, main figure, main section, .price-card, .card, .faq-item, .team-card, .blog-card, article';
-  var els=document.querySelectorAll(sel);
-  els.forEach(function(el,i){ el.classList.add('cx-reveal'); el.style.transitionDelay=((i%4)*90)+'ms'; });
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('cx-in'); io.unobserve(e.target);} });
-  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
-  els.forEach(function(el){ io.observe(el); });
+  },{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+  function arm(scope){
+    (scope||document).querySelectorAll(sel).forEach(function(el,i){
+      if(el.classList.contains('cx-reveal')) return;
+      if(el.offsetParent===null) return; /* hidden tab: arm later when shown */
+      el.classList.add('cx-reveal');
+      el.style.transitionDelay=((i%4)*90)+'ms';
+      io.observe(el);
+    });
+  }
+  function revealVisible(){
+    document.querySelectorAll('.cx-reveal:not(.cx-in)').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top < window.innerHeight && r.bottom > 0){ el.classList.add('cx-in'); }
+    });
+  }
+  arm(document);
+  /* When a tab is opened, arm its content and reveal what is on screen */
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-tab]')){
+      setTimeout(function(){ arm(document); revealVisible(); },80);
+      setTimeout(revealVisible,600);
+    }
+  });
+  /* Safety net: nothing in the visible panel stays hidden */
+  setTimeout(revealVisible,1800);
+  window.addEventListener('scroll',revealVisible,{passive:true});
 })();
 </script>
 
