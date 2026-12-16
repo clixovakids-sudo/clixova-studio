@@ -592,7 +592,7 @@ footer{background:#02030a}
 <div class="tab-panel" data-panel="home" id="home">
   <div class="wrap">
     <div class="studio-hero">
-      <span class="mono">AI Video Production</span>
+      <span class="mono">AI Content Developer &bull; Agentic AI &bull; Video &bull; CGI &amp; VFX &bull; Brand Films</span>
       <h1>Visual experiences that make brands stand out.</h1>
       <p class="lede">Cinematic AI videos, CGI &amp; VFX advertisements and brand content — produced by Clixova Studio from the first idea to the finished film.</p>
       <div class="actions">
@@ -3146,5 +3146,55 @@ footer{background:#02030a}
   });
 })();
 </script>
+
+<style id="clixova-anim">
+/* Clixova premium motion — preview */
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  /* Hero entrance */
+  .studio-hero .mono{animation:cxFadeUp .9s cubic-bezier(.22,1,.36,1) both}
+  .studio-hero h1{animation:cxFadeUp 1.1s .12s cubic-bezier(.22,1,.36,1) both}
+  .studio-hero .lede{animation:cxFadeUp 1.1s .28s cubic-bezier(.22,1,.36,1) both}
+  .studio-hero .actions{animation:cxFadeUp 1.1s .44s cubic-bezier(.22,1,.36,1) both}
+  .hero-tiles figure{animation:cxZoomIn 1.2s cubic-bezier(.22,1,.36,1) both}
+  .hero-tiles figure:nth-child(2){animation-delay:.15s}
+  .hero-tiles figure:nth-child(3){animation-delay:.3s}
+  .hero-tiles figure:nth-child(4){animation-delay:.45s}
+  @keyframes cxFadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  @keyframes cxZoomIn{from{opacity:0;transform:scale(1.06) translateY(24px)}to{opacity:1;transform:none}}
+  /* Gradient shimmer on eyebrow */
+  .studio-hero .mono{background:linear-gradient(90deg,#4da3ff,#8b5cf6,#4da3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cxFadeUp .9s cubic-bezier(.22,1,.36,1) both,cxShimmer 5s linear infinite}
+  @keyframes cxShimmer{to{background-position:200% 0}}
+  /* Scroll reveal */
+  .cx-reveal{opacity:0;transform:translateY(38px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+  .cx-reveal.cx-in{opacity:1;transform:none}
+  /* Tab panel transition */
+  .tab-panel{animation:cxPanel .55s cubic-bezier(.22,1,.36,1)}
+  @keyframes cxPanel{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  /* Hover lifts */
+  .hero-tiles figure,figure{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
+  .hero-tiles figure:hover,figure:hover{transform:translateY(-6px)}
+  .hero-tiles img,figure img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+  .hero-tiles figure:hover img,figure:hover img{transform:scale(1.05)}
+  .btn{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(80,110,255,.35)}
+  .btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s ease}
+  .btn:hover::after{left:130%}
+  nav a{transition:color .3s,opacity .3s}
+}
+</style>
+<script id="clixova-anim-js">
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sel='main h2, main h3, main .lede, main figure, main section, .price-card, .card, .faq-item, .team-card, .blog-card, article';
+  var els=document.querySelectorAll(sel);
+  els.forEach(function(el,i){ el.classList.add('cx-reveal'); el.style.transitionDelay=((i%4)*90)+'ms'; });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('cx-in'); io.unobserve(e.target);} });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+
 </body>
 </html>
